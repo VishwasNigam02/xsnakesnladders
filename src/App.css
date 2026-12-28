@@ -1,0 +1,268 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f6f7fb;
+  color: #111827;
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+#root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 740px;
+  padding: 20px;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+}
+
+p {
+  margin: 0;
+}
+
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 26px;
+  margin-bottom: 10px;
+  color: #374151;
+  font-size: 14px;
+}
+
+.player-1 {
+  background: #dc2626;
+}
+
+.player-2 {
+  background: #0369a1;
+}
+
+.turn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: white;
+  font-weight: 700;
+}
+
+.legend {
+  display: flex;
+  gap: 10px;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.win {
+  color: #15803d;
+}
+
+.lose {
+  margin-left: 10px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.square {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 4px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.number {
+  color: #334155;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.jump {
+  padding: 1px 3px;
+  border: 1px solid;
+  border-radius: 999px;
+  background: white;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.ladder {
+  border-color: #86efac;
+  color: #166534;
+}
+
+.snake {
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+/* Players never stop on a snake or ladder, so tokens can't cover one */
+.tokens {
+  position: absolute;
+  bottom: 4px;
+  left: 3px;
+  display: flex;
+  gap: 2px;
+}
+
+.token {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+button {
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.roll-button {
+  background: #2563eb;
+  color: white;
+}
+
+.roll-button:hover {
+  background: #1d4ed8;
+}
+
+.roll-button:disabled {
+  background: #7199f2;
+  cursor: not-allowed;
+}
+
+.reset-button {
+  border-color: #e5e7eb;
+  background: white;
+  color: #111827;
+}
+
+.reset-button:hover {
+  background: #f3f4f6;
+}
+
+.rule {
+  color: #64748b;
+  font-size: 13px;
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  /* Puts the snake or ladder below the number, where it has more room */
+  .square {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .token {
+    width: 17px;
+    height: 17px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 520px) {
+  #root {
+    padding: 8px;
+  }
+
+  .card {
+    padding: 16px 8px;
+  }
+
+  .board {
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .square {
+    padding: 1px;
+    border-radius: 4px;
+  }
+
+  .number {
+    font-size: 9px;
+  }
+
+  .jump {
+    padding: 0;
+    border: none;
+    background: none;
+    font-size: 8px;
+  }
+
+  .tokens {
+    bottom: 1px;
+    left: 0;
+    gap: 0;
+  }
+
+  .token {
+    width: 12px;
+    height: 12px;
+    font-size: 8px;
+    letter-spacing: -0.5px;
+  }
+}
