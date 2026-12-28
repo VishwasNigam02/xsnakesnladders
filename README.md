@@ -2,6 +2,8 @@
 
 A two-player Snake and Ladders board game for one screen, built with React.
 
+**Live demo:** https://xsnakesnladders-kappa.vercel.app
+
 ## Features
 
 - Players take turns to roll the dice, and both start on square 1.
